@@ -43,6 +43,10 @@ AI ChatBot is a small, responsive web application for chatting with an assistant
 
 For development, run `npm run dev` to restart the server when server files change.
 
+## Deploying to Render
+
+The included `render.yaml` configures a Render web service. In Render, create a new Blueprint from this repository and set `OPENROUTER_API_KEY` in the service's environment variables. Keep the key private; Intents mode works without it, while AI mode requires it.
+
 ## Application features
 
 - Responsive chat interface with light and dark themes; remembers the selected theme.
