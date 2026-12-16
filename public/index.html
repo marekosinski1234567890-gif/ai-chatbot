@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Chat with AI ChatBot using helpful built-in intents or an AI model."
+    />
+    <title>AI ChatBot</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="AI ChatBot home">
+          <span class="brand-mark" aria-hidden="true">✦</span>
+          <span>AI ChatBot</span>
+        </a>
+        <div class="topbar-actions">
+          <span class="secure-label"><span aria-hidden="true"></span> Private by design</span>
+          <button
+            class="theme-toggle"
+            id="theme-toggle"
+            type="button"
+            aria-label="Switch to dark mode"
+            title="Switch to dark mode"
+          >
+            <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path>
+            </svg>
+            <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20.2 15.4A8.5 8.5 0 0 1 8.6 3.8 8.5 8.5 0 1 0 20.2 15.4Z"></path>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <section class="chat-card" aria-label="Chat with AI ChatBot">
+        <div class="chat-heading">
+          <div class="assistant-avatar" aria-hidden="true">✦</div>
+          <div>
+            <h1>How can I help?</h1>
+            <p>Your friendly assistant, ready when you are.</p>
+          </div>
+        </div>
+
+        <div class="mode-row">
+          <fieldset class="mode-switch">
+            <legend>Chat mode</legend>
+            <label>
+              <input type="radio" name="mode" value="intents" checked />
+              <span>Intents</span>
+            </label>
+            <label>
+              <input type="radio" name="mode" value="llm" />
+              <span>AI mode</span>
+            </label>
+          </fieldset>
+          <button class="clear-button" id="clear-button" type="button">Clear chat</button>
+        </div>
+
+        <div class="message-list" id="message-list" role="log" aria-live="polite" aria-relevant="additions">
+          <article class="message assistant-message">
+            <div class="message-avatar assistant-message-avatar" aria-hidden="true">✦</div>
+            <div class="message-content">
+              <span class="message-sender">AI ChatBot</span>
+              <p>Hi there! Ask me something, or try “help” to see what I can do.</p>
+            </div>
+          </article>
+        </div>
+
+        <form class="composer" id="chat-form">
+          <label class="sr-only" for="message-input">Your message</label>
+          <textarea
+            id="message-input"
+            name="message"
+            rows="1"
+            maxlength="2000"
+            placeholder="Write a message..."
+            required
+          ></textarea>
+          <button class="send-button" type="submit" aria-label="Send message">
+            <span aria-hidden="true">↑</span>
+          </button>
+        </form>
+        <p class="privacy-note" id="privacy-note">
+          Intents mode: messages stay in this browser and are matched to built-in replies.
+        </p>
+        <p class="status-message" id="status-message" role="status" aria-live="polite"></p>
+      </section>
+
+      <footer>AI can make mistakes. Avoid sharing sensitive personal information.</footer>
+    </main>
+  </body>
+</html>
